@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+  find-us.html — address, contact details and opening hours.
+  All the actual information comes from the API (it lives in
+  the database) — js/find-us.js fills it in.
+=========================================================== -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Us — Starlight Cinemas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">★ Starlight Cinemas</a>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="now-showing.html">Now Showing</a>
+        <a href="coming-soon.html">Coming Soon</a>
+        <a href="snacks.html">Snacks</a>
+        <a href="find-us.html" class="active">Find Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Find Us</h1>
+    <br>
+    <div class="info-grid">
+      <div class="panel">
+        <h2 style="margin-top: 0;">Address</h2>
+        <p id="address">Loading…</p>
+        <br>
+        <h2>Contact</h2>
+        <p id="contact"></p>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin-top: 0;">Opening Hours</h2>
+        <table class="hours-table" id="hours-table"></table>
+      </div>
+    </div>
+
+    <br>
+    <div class="map-placeholder">[ map goes here one day ]</div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/shared.js"></script>
+  <script src="js/find-us.js"></script>
+</body>
+</html>

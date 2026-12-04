@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+  now-showing.html — every film currently on at the cinema.
+  The grid is filled by js/now-showing.js.
+=========================================================== -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Now Showing — Starlight Cinemas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">★ Starlight Cinemas</a>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="now-showing.html" class="active">Now Showing</a>
+        <a href="coming-soon.html">Coming Soon</a>
+        <a href="snacks.html">Snacks</a>
+        <a href="find-us.html">Find Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Now Showing</h1>
+    <p class="muted">Click any film to see today's showtimes and book seats.</p>
+    <br>
+    <div class="movie-grid" id="movie-grid"></div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/shared.js"></script>
+  <script src="js/now-showing.js"></script>
+</body>
+</html>

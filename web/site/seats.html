@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+  seats.html — the seat picker.
+  Which showing? It's in the URL: seats.html?showtime=42
+  js/seats.js fetches the screen layout and the already-booked
+  seats, draws the seat map, and lets the user pick seats.
+=========================================================== -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choose Seats — Starlight Cinemas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">★ Starlight Cinemas</a>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="now-showing.html">Now Showing</a>
+        <a href="coming-soon.html">Coming Soon</a>
+        <a href="snacks.html">Snacks</a>
+        <a href="find-us.html">Find Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1 id="showing-title">Loading…</h1>
+    <p class="muted" id="showing-details"></p>
+    <br>
+
+    <div class="screen-indicator">Screen</div>
+
+    <!-- seats.js draws the rows of seats in here -->
+    <div class="seat-map" id="seat-map"></div>
+
+    <div class="seat-legend">
+      <span><button class="seat"></button> Available</span>
+      <span><button class="seat selected"></button> Selected</span>
+      <span><button class="seat taken"></button> Taken</span>
+    </div>
+
+    <div class="seat-summary">
+      <p id="selection-text" class="muted">No seats selected yet.</p>
+      <br>
+      <!-- disabled until at least one seat is chosen -->
+      <button class="btn" id="continue-btn" disabled>Continue to checkout</button>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/shared.js"></script>
+  <script src="js/seats.js"></script>
+</body>
+</html>

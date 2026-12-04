@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+  snacks.html — the kiosk menu.
+  js/snacks.js fetches the menu from the API and groups it by
+  category (Popcorn, Drinks, Sweets, Savoury).
+=========================================================== -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snacks — Starlight Cinemas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">★ Starlight Cinemas</a>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="now-showing.html">Now Showing</a>
+        <a href="coming-soon.html">Coming Soon</a>
+        <a href="snacks.html" class="active">Snacks</a>
+        <a href="find-us.html">Find Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h1>Snacks &amp; Drinks</h1>
+    <p class="muted">Available from the kiosk in the foyer. Card and cash accepted.</p>
+    <br>
+    <div id="menu"></div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/shared.js"></script>
+  <script src="js/snacks.js"></script>
+</body>
+</html>

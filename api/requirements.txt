@@ -1,0 +1,4 @@
+# Python packages the API needs.
+fastapi==0.115.6        # the web framework our API is built with
+uvicorn[standard]==0.34.0   # the server that runs FastAPI
+psycopg[binary]==3.2.3  # lets Python talk to the Postgres database

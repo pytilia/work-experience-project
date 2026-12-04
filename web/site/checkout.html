@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+  checkout.html — pick ticket types, enter details, book.
+  The showing and chosen seats arrive in the URL, e.g.
+  checkout.html?showtime=42&seats=C5,C6
+  js/checkout.js fills in the summary, works out the total, and
+  sends the booking to the API when the button is pressed.
+  (No real payment — this is as far as our checkout goes.)
+=========================================================== -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — Starlight Cinemas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">★ Starlight Cinemas</a>
+      <nav class="site-nav">
+        <a href="index.html">Home</a>
+        <a href="now-showing.html">Now Showing</a>
+        <a href="coming-soon.html">Coming Soon</a>
+        <a href="snacks.html">Snacks</a>
+        <a href="find-us.html">Find Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- THE CHECKOUT FORM (hidden and replaced by the
+         confirmation panel once a booking succeeds) -->
+    <div id="checkout-form">
+      <h1>Checkout</h1>
+      <p class="muted" id="booking-summary">Loading…</p>
+      <br>
+
+      <div class="panel">
+        <h2 style="margin-top: 0;">Tickets</h2>
+        <p class="muted">Choose one ticket per seat.</p>
+        <!-- checkout.js adds a row per ticket type -->
+        <div id="ticket-rows"></div>
+        <div class="total-line">
+          <span>Total</span>
+          <span id="total">£0.00</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 style="margin-top: 0;">Your details</h2>
+        <div class="form-row">
+          <label for="customer-name">Name</label>
+          <input type="text" id="customer-name" placeholder="Jo Bloggs">
+        </div>
+        <div class="form-row">
+          <label for="customer-email">Email</label>
+          <input type="email" id="customer-email" placeholder="jo@example.com">
+        </div>
+      </div>
+
+      <!-- error messages from the API appear here -->
+      <div class="error-box" id="error-box"></div>
+
+      <button class="btn" id="book-btn">Confirm booking</button>
+    </div>
+
+    <!-- THE CONFIRMATION (hidden until a booking succeeds) -->
+    <div class="confirmation" id="confirmation" style="display: none;">
+      <h1>🎟️ Booking confirmed!</h1>
+      <p class="muted">Your reference — give this at the door:</p>
+      <div class="big-ref" id="confirmation-ref"></div>
+      <p id="confirmation-details" class="muted"></p>
+      <br>
+      <a class="btn" href="index.html">Back to home</a>
+    </div>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/shared.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>

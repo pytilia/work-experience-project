@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<!-- ==========================================================
+  index.html — the home page.
+  Hero banner, a Now Showing strip, a Coming Soon strip, the
+  Film of the Week box, and the footer. The movie strips are
+  empty in this file: js/home.js fills them with data from the
+  API after the page loads.
+=========================================================== -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Starlight Cinemas</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="inner">
+      <a class="logo" href="index.html">★ Starlight Cinemas</a>
+      <nav class="site-nav">
+        <a href="index.html" class="active">Home</a>
+        <a href="now-showing.html">Now Showing</a>
+        <a href="coming-soon.html">Coming Soon</a>
+        <a href="snacks.html">Snacks</a>
+        <a href="find-us.html">Find Us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>The big screen, done properly.</h1>
+      <p>Independent cinema in the heart of Northbridge.
+         Three screens, proper popcorn, no adverts for sofas.</p>
+    </section>
+
+    <h2>Now Showing</h2>
+    <!-- home.js fills this strip with movie cards -->
+    <div class="movie-strip" id="now-showing-strip"></div>
+
+    <h2>Coming Soon</h2>
+    <div class="movie-strip" id="coming-soon-strip"></div>
+
+    <!-- Film of the Week: a planned feature the marketing team
+         has asked for. The box is designed, but nothing fills
+         it yet — it needs a new API endpoint first. -->
+    <section class="fotw" id="film-of-the-week">
+      🎬 <strong>Film of the Week</strong> — coming soon to this website!
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <script src="js/shared.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

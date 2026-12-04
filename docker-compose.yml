@@ -1,0 +1,77 @@
+# ============================================================
+# docker-compose.yml — starts the WHOLE company stack.
+#
+# Our app is made of three separate services, each running in
+# its own container:
+#
+#   frontend  → the website itself (HTML/CSS/JS served by nginx)
+#   api       → the backend (Python/FastAPI) that the website
+#               talks to over HTTP
+#   db        → the Postgres database where all the data lives
+#
+# Everything lives in this one repo:
+#
+#   starlight/
+#   ├── docker-compose.yml   ← you are here
+#   ├── api/                 ← the backend + database schema
+#   └── web/                 ← the website
+#
+# To start everything:   docker compose up --build
+# To stop everything:    Ctrl+C  (or: docker compose down)
+# ============================================================
+
+services:
+
+  # ---- The website -----------------------------------------
+  frontend:
+    build: ./web
+    ports:
+      - "8080:80"          # open http://localhost:8080 in your browser
+    volumes:
+      # Mount the real site files into the container, so when you
+      # edit HTML/CSS/JS on your machine you just refresh the
+      # browser — no rebuild needed.
+      - ./web/site:/usr/share/nginx/html
+    depends_on:
+      - api
+
+  # ---- The backend API -------------------------------------
+  api:
+    build: ./api
+    ports:
+      - "8000:8000"        # interactive API docs: http://localhost:8000/docs
+    volumes:
+      # Same trick as the frontend: your local Python files are
+      # used directly, and uvicorn's --reload flag restarts the
+      # API automatically whenever you save a change.
+      - ./api/app:/code/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    environment:
+      DB_HOST: db
+      DB_NAME: starlight
+      DB_USER: starlight
+      DB_PASSWORD: popcorn
+    depends_on:
+      db:
+        condition: service_healthy   # wait until Postgres is ready
+
+  # ---- The database ----------------------------------------
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: starlight
+      POSTGRES_USER: starlight
+      POSTGRES_PASSWORD: popcorn
+    volumes:
+      # Keeps the data on a "volume" so bookings survive restarts.
+      # To wipe the database and re-seed from scratch:
+      #   docker compose down -v
+      - starlight_db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U starlight"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+volumes:
+  starlight_db_data:
